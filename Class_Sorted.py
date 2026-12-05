@@ -1,3 +1,5 @@
+import random
+
 class Classes:
     classes = []
     teachers = []
@@ -38,7 +40,36 @@ class Classes:
         for class_ in self.classes:
             print(class_["name"])
         print("-----------")
+    
+    def assign_classes(self, teacher=None, students=None, name=None, class_id=None):
+        if class_id is None:
+            class_id = random.randint(1, 10000)
 
+        chunk_size = max(1, len(students) // len(teacher)) if isinstance(teacher, list) else len(students)
+
+        if isinstance(teacher, list):
+            for i, t in enumerate(teacher):
+                start = i * chunk_size
+                end = start + chunk_size if i < len(teacher) - 1 else len(students)
+                chunk = [s["name"] for s in students[start:end]]
+                cid = class_id + i
+                self.classes.append({
+                    "name": name or f"Class {cid}",
+                    "teacher": [t.lower()],
+                    "students": chunk,
+                    "class_id": cid
+                })
+                print(f"assigned '{name or f'Class {cid}'}' (id={cid}) to {t}: {len(chunk)} students")
+        else:
+            self.classes.append({
+                "name": name or f"Class {class_id}",
+                "teacher": [teacher.lower()] if teacher else [],
+                "students": [s["name"] for s in students],
+                "class_id": class_id
+            })
+            print(f"assigned '{name or f'Class {class_id}'}' (id={class_id}) to {teacher}: {len(students)} students")     
+            
+        
 
 class Student:
     students = []
@@ -77,7 +108,6 @@ class Student:
         for student in self.students:
             print(student["name"])
         print("------------")
-
 
 class Teacher:
     teachers = []
@@ -147,39 +177,73 @@ teacher1 = Teacher()
 class1 = Classes()
 
  
-student1.add_student("Luca Godadze", 15, 9, 1234)
-student1.add_student("Nia Godadze", 10, 5, 89781)
+# --- Teachers (10) ---
 teacher1.add_teacher("Merab Kankalashvili", "Biology", ["201"])
 teacher1.add_teacher("Ana Nozadze", "Computer Science", ["1234"])
+teacher1.add_teacher("Giorgi Beridze", "Mathematics", ["305"])
+teacher1.add_teacher("Nino Chkheidze", "History", ["412"])
+teacher1.add_teacher("Levan Tsiklauri", "Physics", ["208"])
+teacher1.add_teacher("Tamar Kapanadze", "Literature", ["501"])
+teacher1.add_teacher("Davit Javakhishvili", "Chemistry", ["317"])
+teacher1.add_teacher("Mariam Lomidze", "English", ["604"])
+teacher1.add_teacher("Saba Khidasheli", "Geography", ["420"])
+teacher1.add_teacher("Ketevan Amiranashvili", "Art", ["703"])
 
-    
+# --- Students (50) ---
+student1.add_student("Luca Godadze", 15, 9, 1234)
+student1.add_student("Nia Godadze", 10, 5, 89781)
+student1.add_student("Giorgi Beridze", 14, 8, 305)
+student1.add_student("Nino Chkheidze", 16, 10, 412)
+student1.add_student("Levan Tsiklauri", 13, 7, 208)
+student1.add_student("Tamar Kapanadze", 17, 11, 501)
+student1.add_student("Davit Javakhishvili", 12, 6, 317)
+student1.add_student("Mariam Lomidze", 15, 9, 604)
+student1.add_student("Saba Khidasheli", 14, 8, 420)
+student1.add_student("Ketevan Amiranashvili", 11, 5, 703)
+student1.add_student("Luka Gorgiladze", 16, 10, 201)
+student1.add_student("Ana Beridze", 13, 7, 305)
+student1.add_student("Nika Chkheidze", 15, 9, 1234)
+student1.add_student("Sofia Tsiklauri", 12, 6, 208)
+student1.add_student("Oto Kapanadze", 17, 11, 501)
+student1.add_student("Eka Javakhishvili", 14, 8, 317)
+student1.add_student("Rusudan Lomidze", 10, 4, 604)
+student1.add_student("Ia Khidasheli", 16, 10, 420)
+student1.add_student("Giga Amiranashvili", 13, 7, 703)
+student1.add_student("Lado Godadze", 15, 9, 201)
+student1.add_student("Beka Beridze", 11, 5, 305)
+student1.add_student("Tornike Chkheidze", 14, 8, 1234)
+student1.add_student("Manana Tsiklauri", 16, 10, 208)
+student1.add_student("Zura Kapanadze", 12, 6, 501)
+student1.add_student("Nana Javakhishvili", 17, 11, 317)
+student1.add_student("Zura Lomidze", 13, 7, 604)
+student1.add_student("Misha Khidasheli", 15, 9, 420)
+student1.add_student("Kato Amiranashvili", 14, 8, 703)
+student1.add_student("Lezo Godadze", 10, 4, 201)
+student1.add_student("Vano Beridze", 16, 10, 305)
+student1.add_student("Soso Chkheidze", 12, 6, 1234)
+student1.add_student("Temo Tsiklauri", 15, 9, 208)
+student1.add_student("Nino Kapanadze", 13, 7, 501)
+student1.add_student("Giya Javakhishvili", 17, 11, 317)
+student1.add_student("Ola Lomidze", 14, 8, 604)
+student1.add_student("Bachi Khidasheli", 11, 5, 420)
+student1.add_student("Nuka Amiranashvili", 16, 10, 703)
+student1.add_student("Zaza Godadze", 13, 7, 201)
+student1.add_student("Lela Beridze", 15, 9, 305)
+student1.add_student("Kobe Chkheidze", 12, 6, 1234)
+student1.add_student("Aliko Tsiklauri", 14, 8, 208)
+student1.add_student("Gela Kapanadze", 10, 4, 501)
+student1.add_student("Mato Javakhishvili", 16, 10, 317)
+student1.add_student("Saba Lomidze", 17, 11, 604)
+student1.add_student("Ira Khidasheli", 13, 7, 420)
+student1.add_student("Phebe Amiranashvili", 15, 9, 703)
+student1.add_student("Nino Godadze", 14, 8, 201)
+student1.add_student("Luka Beridze", 11, 5, 305)
+student1.add_student("Ana Chkheidze", 12, 6, 1234)
+student1.add_student("Giorgi Tsiklauri", 16, 10, 208)
 
-
-class1.add_class("Biology", ["Merab Kankalashvili"], ["Luca Godadze", "Nia Godadze"])
-class1.add_class("Computer Science", ["Ana Nozadze"], ["Luca Godadze"])
-
-
-try:
-    student1.remove_student("nobody", 1, 1, 1)
-except TeacherOrStudentNotInList as e:
-    print(e)
-
-
-student1.print_students()
-teacher1.print_teachers()
-class1.print_classes()
-
-try:
-    student1.remove_student("Nia Godadze", 10, 5, 89781)
-except TeacherOrStudentNotInList as e:
-    print(e)
-
-student1.print_students()
-try:
-    class1.remove_class("Biology", ["Merab Kankalashvili"])
-except TeacherOrStudentNotInList as e:
-    print(e)
-
-class1.print_classes()
-
-
+class1.assign_classes(
+    teacher=[t["name"] for t in teacher1.teachers],
+    students=student1.students,
+    name="General",
+    class_id=1
+)   
